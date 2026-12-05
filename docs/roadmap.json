@@ -1,5 +1,5 @@
 {
-  "updated": "November 25, 2026",
+  "updated": "December 5, 2026",
   "items": [
     {
       "id": "26.11.6",
@@ -36,10 +36,9 @@
       "id": "26.12",
       "date": "2026-11-28",
       "title": "SteamLite 26.12",
-      "status": "progress",
+      "status": "shipped",
       "progress": 100,
-      "progressLabel": "Done. Releases 28 Nov, 10:00 GMT",
-      "text": "Releasing early: development is finished. Customise and modules, an Account page with Sign in with Discord, a library that stays quick with any number of games, and a first look at the next interface. The Christmas theme still unlocks on December 1.",
+      "text": "Customise and modules, an Account page with Sign in with Discord, a library that stays quick with any number of games, and a first look at the next interface. It came out early, on 28 November. The Christmas theme unlocks on December 1.",
       "features": [
         "Customise: themes, your modules and a Gallery",
         "Modules: colours, shapes, a logo, a background, what shows and your own CSS",
@@ -50,6 +49,34 @@
         "The Christmas theme, from December 1 to January 1"
       ],
       "note": "A module is only settings and CSS, never code."
+    },
+    {
+      "id": "26.12.1",
+      "date": "2026-12-05",
+      "title": "SteamLite 26.12.1",
+      "status": "shipped",
+      "progress": 100,
+      "text": "Downloads, tracked properly, and a calmer, quicker app.",
+      "features": [
+        "A Downloads page with real progress, speed and time left",
+        "Paused downloads are noticed, and a Windows message tells you when one finishes",
+        "Download state on the game page and library cards, with Play greyed out until it is installed",
+        "A cover that flies into the game page, and a rebuilt Settings page"
+      ]
+    },
+    {
+      "id": "26.12.2",
+      "date": "2026-12-05",
+      "title": "SteamLite 26.12.2",
+      "status": "shipped",
+      "progress": 100,
+      "text": "Collections you can fill, four app sizes, a new Friends panel, and a fix for a library slowdown.",
+      "features": [
+        "Fixed the library slowing down when you change filter or open a collection",
+        "Choose which games go in a collection, with collections next to the library tabs",
+        "App size: Small, Standard, Large and Larger",
+        "A new Friends panel with tabs and what each friend is playing"
+      ]
     },
     {
       "id": "27.1-beta",
