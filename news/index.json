@@ -1,6 +1,15 @@
 {
- "updated": "2026-12-05T15:53:29Z",
+ "updated": "2026-12-05T21:24:25Z",
  "posts": [
+  {
+   "id": "2026-12-05-steamlite-26-12-2-is-out-a-faster-library-collections-you-ca",
+   "file": "2026-12-05-steamlite-26-12-2-is-out-a-faster-library-collections-you-ca.md",
+   "title": "SteamLite 26.12.2 is out - a faster library, collections you can fill, app sizes and a new Friends panel",
+   "date": "2026-12-05T21:18:54Z",
+   "tag": "Release",
+   "release": "v26.12.2",
+   "summary": "SteamLite 26.12.2 is out. It fixes a slowdown in the library, lets you choose which games go in a collection, adds four app sizes, and gives the Friends panel a new look."
+  },
   {
    "id": "2026-12-05-steamlite-26-12-1-is-out-downloads-finish-notifications-and-",
    "file": "2026-12-05-steamlite-26-12-1-is-out-downloads-finish-notifications-and-.md",
