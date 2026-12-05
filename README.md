@@ -23,6 +23,11 @@
 > [!IMPORTANT]
 > **SteamLite 26.12 releases early: Saturday 28 November 2026, 10:00 GMT.** Development is finished, so it is coming before December 1. SteamLite offers the update by itself when it is out.
 
+## Latest updates
+
+- **26.12.2:** choose the games in a collection, collections next to the library tabs, four app sizes, a new Friends panel, and a fix for a library slowdown.
+- **26.12.1:** a Downloads page that follows your Steam downloads, a message when one finishes, a rebuilt Settings page and a smoother game page.
+
 ## What's new in 26.12
 
 Versions are the **year and the month**, so this is the **26.12** release.
