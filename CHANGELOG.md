@@ -1,3 +1,17 @@
+# SteamLite 26.12.1
+
+Downloads, tracked properly, and a calmer, quicker app.
+
+- **A Downloads page.** Every game Steam is installing or updating is listed with its real progress, speed and time left, and a speed graph. Finished downloads are kept in a history, with what you downloaded this week and your usual speed. Steam only records its own progress when a download is paused, so SteamLite works the number out from Steam's own log and how much data Steam is writing. It is an estimate, and it tracks Steam's bar closely.
+- **Paused downloads are noticed.** When you pause a download in Steam, SteamLite shows it as Paused straight away, and carries on when you resume it.
+- **A message when a download finishes.** A Windows notification tells you when a game is ready to play or an update is done. You can turn it off in Settings, under Notifications.
+- **Downloads on the game page and in the library.** A game that is downloading shows its progress, speed and time left on its page, with a link to all downloads. Its Play button is greyed out and reads Installing... until Steam is finished, on the game page and on the library cards. The sidebar shows a count of what is downloading.
+- **A better way into a game page.** The cover now flies from the library card to the game page, the banner fades in, and Back reverses it. Going back no longer looks like the library refreshed.
+- **A rebuilt Settings page.** Settings has its own list of sections on the left that stays in place while only the settings scroll, a search box, and a slide when you change section. Options are grouped by what they do.
+- **Collections and Options are tabs.** On a game page they sit next to Overview, Achievements and News, with plainer layouts.
+- **Make and delete collections in the library.** A New collection chip at the top of the library makes one, and a Delete chip removes the one you are looking at (the games stay in your library, and Undo is there).
+- **Quicker.** The fade-in used on pages no longer blurs while it plays, the notification cards are cheaper to draw, and the library no longer redraws more than it needs when you make a collection.
+
 # SteamLite 26.12
 
 Customise, modules and an Account page. 26.12 releases early, on 28 November 2026, because development is finished.
