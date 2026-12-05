@@ -1,6 +1,15 @@
 {
- "updated": "2026-11-28T10:00:15Z",
+ "updated": "2026-12-05T15:53:29Z",
  "posts": [
+  {
+   "id": "2026-12-05-steamlite-26-12-1-is-out-downloads-finish-notifications-and-",
+   "file": "2026-12-05-steamlite-26-12-1-is-out-downloads-finish-notifications-and-.md",
+   "title": "SteamLite 26.12.1 is out - Downloads, finish notifications and a rebuilt Settings",
+   "date": "2026-12-05T15:47:58Z",
+   "tag": "Release",
+   "release": "v26.12.1",
+   "summary": "SteamLite 26.12.1 is out. It adds a Downloads page that follows your Steam downloads for real, a Windows message when one finishes, and a rebuilt Settings page, along with smoother page animations."
+  },
   {
    "id": "2026-11-28-steamlite-26-12-is-out-early-customise-modules-and-sign-in-w",
    "file": "2026-11-28-steamlite-26-12-is-out-early-customise-modules-and-sign-in-w.md",
