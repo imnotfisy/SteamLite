@@ -1,3 +1,15 @@
+# SteamLite 26.12.2
+
+Collections you can fill, four app sizes, a new Friends panel, and a fix for a slowdown.
+
+- **A fix for slowdowns in the library.** Changing the library filter, or opening a collection, could make the whole app run at a few frames per second, because the app kept saving your filter over and over. It saves once now, and the library stays smooth.
+- **Choose the games in a collection.** Open a collection and press Add games to tick the games that belong in it, with a search box and an In this collection filter. Every change is kept at once.
+- **Collections next to the tabs.** All, Installed and Favorites sit on one row with your collections, each with a count, and a New button to make another. Opening a collection shows a bar with its name, Add games, Rename and Delete (the games stay in your library, and Undo is there).
+- **App size.** Settings, Appearance has a new App size setting: Small (90%), Standard, Large (115%) and Larger (130%). Everything scales together, and it is kept between runs.
+- **A new Friends panel.** Tabs for Online, All and SteamLite. A friend who is playing a game gets a card with the game's cover, and says whether you own it. The list shows when each friend was last online, and finding a SteamLite player by code is behind the add button in the header. The panel is see-through, with your page blurred behind it.
+- **New icons.** Random game, Add game and Refresh in the library have new icons, and Refresh is now centred in its button.
+- **Collections and Options on the game page** are plainer, and the Settings page keeps its section list in place while you scroll.
+
 # SteamLite 26.12.1
 
 Downloads, tracked properly, and a calmer, quicker app.
