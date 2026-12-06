@@ -25,6 +25,7 @@
 
 ## Latest updates
 
+- **26.12.3:** Epic Games: see your Epic library, install Epic games from SteamLite, and launch them from it.
 - **26.12.2:** choose the games in a collection, collections next to the library tabs, four app sizes, a new Friends panel, and a fix for a library slowdown.
 - **26.12.1:** a Downloads page that follows your Steam downloads, a message when one finishes, a rebuilt Settings page and a smoother game page.
 
@@ -43,6 +44,7 @@ Versions are the **year and the month**, so this is the **26.12** release.
 | **A first look at 27.1** | In Settings, Appearance: a floating dock, springs in every animation and stretchy scrolling. Optional, and one shortcut takes you back. |
 | **A page header that stays** | The title and controls stay on screen while only the content scrolls. The library scrolls row by row. |
 | **A loading screen for changes of look** | Applying a theme or a module covers the window for a moment, so it is never half done. |
+| **Epic Games** | Games the Epic launcher installed show on an Epic Games tab. Connect your Epic account in Settings, Connections to see everything you own, and install, launch and uninstall Epic games from SteamLite. It uses Legendary, an open source Epic client, downloaded once with your say-so. |
 | **Christmas** | The Christmas theme unlocks on December 1. |
 
 Earlier in the 26.11 line:
