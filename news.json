@@ -11,6 +11,12 @@
   },
   "news": [
     {
+      "title": "SteamLite 26.12.4 is out - a refined game page",
+      "date": "December 6, 2026",
+      "content": "SteamLite 26.12.4 is out. It gives the game page a cleaner, more modern look, and adds a couple of small changes. A refined game page The game page is plainer and sharper. The banner fades into the page instead of stopping at an edge, the cover has a simpler frame, and the status of the game sits above its title. Your hours, last played date and size are one line of text, and the tabs are underlined text with the same sliding marker as before. Every animation is still there. The Overview tab shows time played, tracked time, launches and achievements as a single row of figures, with your notes underneath. Achievements, News, Collections and Options use thin dividers instead of boxed cards. Smaller changes - The Back button now stays in the corner while you scroll a game page. - The Discord section in Settings has the Discord logo. The full list is in the changelog.",
+      "release": "v26.12.4"
+    },
+    {
       "title": "SteamLite 26.12.3 is out - Epic Games library, installs and launching",
       "date": "December 6, 2026",
       "content": "SteamLite 26.12.3 is out. It adds Epic Games: see your Epic library in SteamLite, and install and play Epic games from here. Your Epic library Games the Epic Games launcher has already installed show up in your library on their own Epic Games tab, with no sign-in needed. To see everything you own, SteamLite offers to set up the Epic library with a popup the first time. You can close it and come back to it any time in Settings, Connections. Setting it up downloads a small helper once (Legendary, an open source Epic client) and you sign in on Epic's own page. The helper has its own sign-in, separate from any copy you may already have, and you can turn Epic off or remove the helper whenever you like. Install and play Press Install on an Epic game, choose a folder (SteamLite remembers it, and Settings, Connections lets you change it), and the install shows on the Downloads page with progress, speed, time left and a Cancel button. You get a notification when it is done. Epic games launch from SteamLite. A game that SteamLite installed has an Uninstall button on its page, and games installed by the Epic launcher are started through it and left for it to uninstall. Epic support is new, so if anything does not work for you, let us know. The full list is in the changelog.",
