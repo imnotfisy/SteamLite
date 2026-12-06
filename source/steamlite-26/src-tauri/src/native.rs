@@ -108,6 +108,21 @@ pub fn dispatch(app: &AppHandle, core: &Arc<Core>, id: u64, op: String, args: Ve
 fn run(app: &AppHandle, core: &Arc<Core>, op: &str, a: &Value) -> Result<Value, String> {
     let st = app.state::<NativeState>();
     match op {
+        // how many bytes the programs with this name have read and written since they started (Windows). Download tracking uses it to see Steam's real speed,
+        // because Steam only writes its own progress to disk when a download is paused.
+        "procIo" => {
+            let name = a.get(0).and_then(|v| v.as_str()).unwrap_or("").to_lowercase();
+            #[cfg(windows)]
+            {
+                let (w, r, n) = proc_io(&name);
+                return Ok(serde_json::json!({ "write": w, "read": r, "n": n }));
+            }
+            #[cfg(not(windows))]
+            {
+                let _ = name;
+                return Ok(Value::Null);
+            }
+        }
         "exit" => {
             if *st.relaunch.lock().unwrap() {
                 if let Ok(exe) = std::env::current_exe() {
@@ -334,4 +349,39 @@ fn run(app: &AppHandle, core: &Arc<Core>, op: &str, a: &Value) -> Result<Value, 
         "imageTint" => crate::imgops::tint(&a[0]),
         _ => Err(format!("Unknown native request: {op}")),
     }
+}
+
+#[cfg(windows)]
+fn proc_io(name: &str) -> (u64, u64, u32) {
+    use windows_sys::Win32::Foundation::{CloseHandle, INVALID_HANDLE_VALUE};
+    use windows_sys::Win32::System::Diagnostics::ToolHelp::{CreateToolhelp32Snapshot, Process32FirstW, Process32NextW, PROCESSENTRY32W, TH32CS_SNAPPROCESS};
+    use windows_sys::Win32::System::Threading::{GetProcessIoCounters, OpenProcess, IO_COUNTERS, PROCESS_QUERY_LIMITED_INFORMATION};
+    let (mut w, mut r, mut n) = (0u64, 0u64, 0u32);
+    unsafe {
+        let snap = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+        if snap == INVALID_HANDLE_VALUE {
+            return (0, 0, 0);
+        }
+        let mut e: PROCESSENTRY32W = std::mem::zeroed();
+        e.dwSize = std::mem::size_of::<PROCESSENTRY32W>() as u32;
+        let mut ok = Process32FirstW(snap, &mut e);
+        while ok != 0 {
+            let len = e.szExeFile.iter().position(|c| *c == 0).unwrap_or(e.szExeFile.len());
+            if String::from_utf16_lossy(&e.szExeFile[..len]).to_lowercase() == name {
+                let h = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, e.th32ProcessID);
+                if !h.is_null() {
+                    let mut io: IO_COUNTERS = std::mem::zeroed();
+                    if GetProcessIoCounters(h, &mut io) != 0 {
+                        w += io.WriteTransferCount;
+                        r += io.ReadTransferCount;
+                        n += 1;
+                    }
+                    CloseHandle(h);
+                }
+            }
+            ok = Process32NextW(snap, &mut e);
+        }
+        CloseHandle(snap);
+    }
+    (w, r, n)
 }

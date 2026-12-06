@@ -18,7 +18,7 @@ function compare(a, b) {
   return ba === bb ? 0 : ba ? -1 : 1;     // the final release is newer than its beta
 }
 
-let info = null, installer = null;
+let info = null, installer = null, installerArg = '--update';
 // one manifest from the repository (the raw file, then the GitHub API as a fallback)
 async function manifest(file) {
   for (const u of [`https://raw.githubusercontent.com/${REPO}/refs/heads/main/${file}`, `https://api.github.com/repos/${REPO}/contents/${file}?ref=main`]) {
@@ -54,6 +54,7 @@ function download(url, dest, onProgress, depth = 0) {
 }
 
 async function install(onProgress) {
+  installerArg = '--update';
   if (!info) return { ok: false, error: 'There is no update to install.' };
   if (process.platform !== 'win32') return { ok: false, error: 'On Linux, download the new version from https://github.com/imnotfisy/SteamLite/releases and replace the AppImage.' };
   if (process.env.SL_MOCK === '1' && process.env.SL_UPDATE_TEST_EXE) { installer = process.env.SL_UPDATE_TEST_EXE; for (let p = 0; p <= 100; p += 25) { onProgress(p); await new Promise((r) => setTimeout(r, 150)); } return { ok: true }; }   // (test mode only)
@@ -67,13 +68,28 @@ async function install(onProgress) {
   } catch (e) { return { ok: false, error: 'Download failed: ' + e.message }; }
 }
 
+// "Go back to stable" (from a beta): the newest stable installer is downloaded and started with --stable, which tells its Setup window it is a return to stable
+async function goStable(onProgress) {
+  if (process.platform !== 'win32') return { ok: false, error: 'On Linux, download the stable version from https://github.com/imnotfisy/SteamLite/releases.' };
+  if (process.env.SL_MOCK === '1' && process.env.SL_UPDATE_TEST_EXE) { installer = process.env.SL_UPDATE_TEST_EXE; installerArg = '--stable'; for (let p = 0; p <= 100; p += 25) { onProgress(p); await new Promise((r) => setTimeout(r, 150)); } return { ok: true }; }   // (test mode only)
+  const m = await manifest('version.json'); if (!m || !m.version) return { ok: false, error: 'Could not find the stable version. Check your connection.' };
+  const v = String(m.version), url = /^https:\/\/github\.com\/.+\.exe$/i.test(String(m.downloadUrl || '')) ? String(m.downloadUrl) : `https://github.com/${REPO}/releases/download/v${v}/SteamLite.Setup.${v}.exe`;
+  const dest = path.join(os.tmpdir(), `SteamLite.Setup.${v}.exe`);
+  try {
+    const size = await download(url, dest, onProgress);
+    const head = Buffer.alloc(2); try { const fd = fs.openSync(dest, 'r'); fs.readSync(fd, head, 0, 2, 0); fs.closeSync(fd); } catch (e) { }
+    if (size < 20 * 1048576 || head.toString() !== 'MZ') { try { fs.unlinkSync(dest); } catch (e) { } return { ok: false, error: 'The downloaded file looks wrong. Try again.' }; }
+    installer = dest; installerArg = '--stable'; return { ok: true, version: v };
+  } catch (e) { return { ok: false, error: 'Download failed: ' + e.message }; }
+}
+
 // the installer asks for permission (UAC), so it has to be started through the Windows shell, after this app has quit
 function runInstaller() {
   if (!installer || !fs.existsSync(installer)) return false;
   // SteamLite quits, then the new Setup window opens by itself, updates where SteamLite is now and opens it again (--update: no questions asked)
-  const line = `"ping -n 3 127.0.0.1 >nul & start "" "${installer}" --update"`;
+  const line = `"ping -n 3 127.0.0.1 >nul & start "" "${installer}" ${installerArg}"`;
   try { spawn('cmd.exe', ['/d', '/s', '/c', line], { detached: true, stdio: 'ignore', windowsHide: true, windowsVerbatimArguments: true }).unref(); return true; } catch (e) { return false; }
 }
 
 const pending = () => (info ? String(info.version).replace(/[.-]?beta.*$/i, '').replace(/\.0$/, '') + (/beta/i.test(String(info.version)) ? '.beta' : '') : '');
-module.exports = { compare, check, install, runInstaller, pending };
+module.exports = { compare, check, install, goStable, runInstaller, pending };

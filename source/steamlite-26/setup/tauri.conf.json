@@ -1,0 +1,9 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "SteamLite Setup",
+  "version": "1.0.0",
+  "identifier": "com.steamlite.setup",
+  "build": { "frontendDist": "ui" },
+  "app": { "withGlobalTauri": true, "windows": [], "security": { "csp": null } },
+  "bundle": { "active": false, "icon": ["icons/icon.ico"] }
+}

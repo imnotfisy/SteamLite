@@ -1,0 +1,14 @@
+const fs=require('fs');const f=__dirname+'/../ui-src/src/parts/ModuleEditor.svelte';let s=fs.readFileSync(f,'utf8');
+const rep=(a,b)=>{if(!s.includes(a))throw new Error(a.slice(0,60));s=s.replace(a,b)};
+rep("let base = $state(''), mine = $state(true), ","let base = $state(''), ");
+let i=s.indexOf("  const tokens = $derived(base && !mine"); let j=s.indexOf("\n",i);
+s=s.slice(0,i)+"  const tokens = $derived(base ? Object.fromEntries(Object.entries(all).filter(([k]) => SHAPE.includes(k))) : all);       // with a theme included the colours are the theme's own"+s.slice(j);
+rep(" mine = !(m.base && !(t['--bg']));","");
+rep(" onchange={(e) => { mine = !e.currentTarget.value; }}","");
+i=s.indexOf("        {#if base}<div class=\"row2\"><div class=\"grow\"><b>Use my colours on top"); j=s.indexOf("\n",i);
+s=s.slice(0,i)+"        {#if base}<div class=\"muted sm\">The colours are the theme's own, so the Colours below are locked. Corners, font, pictures and layout still apply. Choose None to pick your own colours.</div>{/if}"+s.slice(j);
+rep('<section class="card"><h3>Colours</h3>','<section class="card" class:locked={!!base}><h3>Colours{#if base}<span class="lk">Locked by the theme</span>{/if}</h3>');
+rep("<div class=\"cg\">\n          {#each [['bg'","<div class=\"cg\" inert={!!base}>\n          {#each [['bg'");
+rep('<label class="row2"><Toggle checked={page}','<label class="row2" inert={!!base}><Toggle checked={page}');
+rep("</style>","  .locked > :not(h3) { opacity: .4; pointer-events: none; } .lk { margin-left: 10px; font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--s2); color: var(--muted); }\n</style>");
+fs.writeFileSync(f,s);

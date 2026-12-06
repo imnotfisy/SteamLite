@@ -1,11 +1,11 @@
 <script>
-  import { S, api, loadLibrary, refreshAccounts } from '../lib/state.svelte.js';
+  import { S, api, loadLibrary, loadLook, refreshAccounts } from '../lib/state.svelte.js';
   import SteamLogin from '../parts/SteamLogin.svelte';
   // shown for a new sign-in, and once for everyone who was signed in the old way (a Steam ID and API key)
   const migrate = $derived(S.signedIn && S.migrate);
   async function done() {
     const b = await api('app:boot'); S.signedIn = true; S.migrate = false; S.steamId = b.steamId; S.settings = b.settings;
-    loadLibrary(); refreshAccounts();
+    loadLibrary(); refreshAccounts(); loadLook().then(() => { if (S.me && S.me.linked && !S.me.prompted) S.onboard = true; });
   }
   const skip = () => { S.migrate = false; };     // only offered when the server cannot be reached; it asks again next time
 </script>

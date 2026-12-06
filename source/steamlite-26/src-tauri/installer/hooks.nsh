@@ -4,6 +4,10 @@
 !macro NSIS_HOOK_PREINSTALL
   ; Update in place: an earlier SteamLite (9.x or an earlier 10 beta) is replaced where it lives instead of being installed a second time.
   ReadRegStr $R0 SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\SteamLite" "InstallLocation"
+  ; an older install for all users is updated where it is too (the Setup window runs this installer with permission in that case)
+  ${If} $R0 == ""
+    ReadRegStr $R0 HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\SteamLite" "InstallLocation"
+  ${EndIf}
   ${If} $R0 != ""
     StrCpy $R1 $R0 1
     ${If} $R1 == '"'            ; some entries wrap the path in quotes

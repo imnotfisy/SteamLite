@@ -8,8 +8,9 @@
   // turns into the next one, the word slides up and the new one slides in, and a ring pulses out when the state changes.
   let { g, onInstall, installLabel = 'Install' } = $props();
   const live = $derived(!!(S.running && S.running.id === g.id));
-  const st = $derived(live ? (S.running.starting ? 'cancel' : 'stop') : g.installed ? 'play' : 'install');
-  const label = $derived(st === 'cancel' ? 'Cancel' : st === 'stop' ? 'Stop' : st === 'play' ? 'Play' : installLabel);
+  const working = $derived(!live && !!S.progress[g.id]);          // Steam is downloading, installing or updating it: nothing to press until it is done
+  const st = $derived(live ? (S.running.starting ? 'cancel' : 'stop') : working ? 'installing' : g.installed ? 'play' : 'install');
+  const label = $derived(st === 'cancel' ? 'Cancel' : st === 'stop' ? 'Stop' : st === 'play' ? 'Play' : st === 'installing' ? 'Installing...' : installLabel);
   const dl = $derived(installLabel === 'Install' ? 'download' : 'ext');
   const busy = $derived(st === 'play' && !!S.running);          // another game is running: Play waits
   const act = () => { if (st === 'play') play(g); else if (st === 'stop' || st === 'cancel') stop(g); else onInstall && onInstall(); };
@@ -29,13 +30,13 @@
 
 <span class="pb" data-st={st}>
   {#key pulse}{#if pulse > 0}<i class="burst" aria-hidden="true"></i>{/if}{/key}
-  <button bind:this={btn} class="btn big pbtn" class:primary={st === 'play' || st === 'install'} class:play={st === 'play'} class:danger={st === 'stop' || st === 'cancel'} disabled={busy} onclick={act}>
+  <button bind:this={btn} class="btn big pbtn" class:primary={st === 'play' || st === 'install'} class:play={st === 'play'} class:danger={st === 'stop' || st === 'cancel'} disabled={busy || st === 'installing'} onclick={act}>
     <span class="fx" aria-hidden="true"></span>
     <span class="ic" aria-hidden="true">
       <span class="i" class:on={st === 'play'}><Icon name="play" size={18} /></span>
       <span class="i" class:on={st === 'stop'}><Icon name="stop" size={16} /></span>
       <span class="i" class:on={st === 'cancel'}><Icon name="x" size={17} /></span>
-      <span class="i dl" class:on={st === 'install'}><Icon name={dl} size={18} /></span>
+      <span class="i dl" class:on={st === 'install' || st === 'installing'}><Icon name={dl} size={18} /></span>
     </span>
     <span class="lbl">{#key label}<span class="t" in:fly={{ y: 16, duration: 380, delay: 60 }} out:fly={{ y: -16, duration: 240 }}>{label}</span>{/key}</span>
   </button>
@@ -48,6 +49,9 @@
   .i { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transform: scale(.2) rotate(-140deg); transition: opacity .3s, transform .55s var(--spring); }
   .i.on { opacity: 1; transform: none; }
   .lbl { display: grid; } .t { grid-area: 1 / 1; white-space: nowrap; }
+
+  /* installing: greyed out until Steam is finished */
+  .pb[data-st='installing'] .pbtn { background: var(--s2); color: var(--muted); border-color: var(--line); box-shadow: none; cursor: default; opacity: 1; } .pb[data-st='installing'] .pbtn:hover { transform: none; }
 
   /* what each icon does when you hover the button */
   .pbtn:hover .i.on :global(svg) { animation: nudge .6s var(--spring); }

@@ -79,4 +79,4 @@ async function finish(typedKey) {
 }
 const saveKey = (key) => { key = String(key || '').trim(); if (!/^[A-Fa-f0-9]{32}$/.test(key)) return { done: true, needKey: true, error: 'A Steam Web API key is 32 letters and numbers.', name: pending ? pending.name : '' }; return finish(key.toUpperCase()); };
 
-module.exports = { loginStart, loginCheck, loginCancel, saveKey, reopenUrl, base, unprotect };
+module.exports = { loginStart, loginCheck, loginCancel, saveKey, reopenUrl, base, unprotect, srv };

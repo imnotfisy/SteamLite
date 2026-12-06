@@ -41,8 +41,10 @@
 </script>
 
 <div class="page mid">
+  <div class="phead">
   <div class="hd rise" style="--i:0"><h1 class="title">News</h1><p class="sub">What is new in SteamLite and in the games you play.</p></div>
   <div class="seg rise" use:magnet style="--i:1"><div class="ind" style="transform:translateX({tab === 'steamlite' ? 0 : tab === 'roadmap' ? 100 : 200}%)"></div><button class:on={tab === 'steamlite'} onclick={() => (tab = 'steamlite')}>SteamLite</button><button class:on={tab === 'roadmap'} onclick={() => (tab = 'roadmap')}>Roadmap</button><button class:on={tab === 'games'} onclick={() => (tab = 'games')}>Your games</button></div>
+  </div>
 
   {#key tab}
     <div class="list" in:fly={{ y: 18, duration: 500, easing: expoOut }}>

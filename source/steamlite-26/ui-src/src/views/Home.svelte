@@ -9,6 +9,7 @@
   import GameCard from '../parts/GameCard.svelte';
   import Cover from '../parts/Cover.svelte';
   import Shelf from '../parts/Shelf.svelte';
+  import { hiddenHome } from '../lib/modules.svelte.js';
   import Count from '../parts/Count.svelte';
   import Icon from '../parts/Icon.svelte';
   import PlayButton from '../parts/PlayButton.svelte';
@@ -37,7 +38,7 @@
 </script>
 
 <div class="page">
-  <div class="rise" style="--i:0"><h1 class="title">Home</h1></div>
+  <div class="phead"><div class="rise" style="--i:0"><h1 class="title">Home</h1></div></div>
 
   {#if S.libLoading && !S.games.length}
     <div class="loading" role="status"><span class="spinner"></span>Loading your library from Steam...</div>
@@ -48,7 +49,7 @@
     <div class="card empty rise"><h2>No games found</h2><p class="muted">Steam returned no games for this account. If your profile is private, SteamLite cannot see them. Set "Game details" to Public in Steam, then refresh.</p>
       <div class="row"><button class="btn primary" onclick={() => open('https://steamcommunity.com/my/edit/settings?tab=privacy')}>Open Steam privacy settings</button><button class="btn" onclick={() => loadLibrary()}>Refresh library</button></div></div>
   {:else}
-    {#if hero}
+    {#if hero && !hiddenHome('hero')}
       <section class="hero rise" style="--i:1" role="group" onmouseenter={() => (paused = true)} onmouseleave={() => (paused = false)}>
         {#key hero.id}
           <div class="art" in:fade={{ duration: 900 }} out:fade={{ duration: 900 }}><div class="kb"><Cover g={hero} kind="hero" /></div></div>
@@ -76,19 +77,19 @@
       </section>
     {/if}
 
-    <div class="tiles">
+    {#if !hiddenHome('stats')}<div class="tiles">
       <div class="card tile rise" style="--i:2"><div class="faint">Games in library</div><b><Count value={vis.length} /></b></div>
       <div class="card tile rise" style="--i:3"><div class="faint">Installed</div><b><Count value={installed} /></b></div>
       <div class="card tile rise" style="--i:4"><div class="faint">Hours played</div><b><Count value={totalH} /></b></div>
       <div class="card tile rise" style="--i:5"><div class="faint">Favorites</div><b><Count value={favs.length} /></b></div>
-    </div>
+    </div>{/if}
     {#if S.offline}<div class="muted off">You are offline. This is the last saved copy of your library. Reconnect and press refresh in the library to update it.</div>{/if}
 
-    {#if recent.length > 5}<div class="sech" use:reveal><h2>Recently played</h2></div><Shelf>{#each recent.slice(5, 17) as g, i (g.id)}<GameCard {g} {i} />{/each}</Shelf>{/if}
-    {#if most.length}<div class="sech" use:reveal><h2>Most played</h2></div><Shelf>{#each most as g, i (g.id)}<GameCard {g} {i} />{/each}</Shelf>{/if}
-    {#if favs.length}<div class="sech" use:reveal><h2>Favorites</h2></div><Shelf>{#each favs as g, i (g.id)}<GameCard {g} {i} />{/each}</Shelf>{/if}
+    {#if recent.length > 5 && !hiddenHome('recent')}<div class="sech" use:reveal><h2>Recently played</h2></div><Shelf>{#each recent.slice(5, 17) as g, i (g.id)}<GameCard {g} {i} />{/each}</Shelf>{/if}
+    {#if most.length && !hiddenHome('most')}<div class="sech" use:reveal><h2>Most played</h2></div><Shelf>{#each most as g, i (g.id)}<GameCard {g} {i} />{/each}</Shelf>{/if}
+    {#if favs.length && !hiddenHome('favorites')}<div class="sech" use:reveal><h2>Favorites</h2></div><Shelf>{#each favs as g, i (g.id)}<GameCard {g} {i} />{/each}</Shelf>{/if}
 
-    {#if feed.length}
+    {#if feed.length && !hiddenHome('news')}
       <div class="sech" use:reveal><h2>News from your games</h2><div class="grow"></div><button class="btn sm" onclick={() => go('news')}>All news</button></div>
       <div class="news" use:reveal>{#each feed as n, i (n.gid)}
         <button class="card item" onclick={() => n.url && api('app:openUrl', n.url)}><div class="eyebrow">{n.game}</div><b>{n.title}</b><div class="faint">{date(n.date)}</div></button>{/each}</div>

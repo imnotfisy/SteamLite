@@ -1,0 +1,21 @@
+2026-11-28T10:00:02.277Z  checks passed: installer 32.8 MB, 2 news posts
+2026-11-28T10:00:13.779Z  release created and the installer checked (SteamLite.Setup.26.12.0.exe, 34362368 bytes)
+2026-11-28T10:00:15.716Z  uploaded version.json
+2026-11-28T10:00:15.844Z  built 46 posts -> C:\Users\fisy\Documents\Steamlite Development\steamlite26\news-out
+2026-11-28T10:00:17.365Z  uploaded news/2026-11-28-steamlite-26-12-is-coming-early-saturday-28-november-10-00-g.md
+2026-11-28T10:00:18.823Z  uploaded news/2026-11-28-steamlite-26-12-is-out-early-customise-modules-and-sign-in-w.md
+2026-11-28T10:00:20.289Z  uploaded news/index.json
+2026-11-28T10:00:21.879Z  uploaded news.json
+2026-11-28T10:00:23.351Z  uploaded ui-preview/manifest.json
+2026-11-28T10:00:25.413Z  uploaded ui-preview/preview.js
+2026-11-28T10:00:27.233Z  uploaded ui-preview/preview.css
+2026-11-28T10:00:28.617Z  uploaded modules/index.json
+2026-11-28T10:00:30.077Z  uploaded modules/forest/module.json
+2026-11-28T10:00:31.784Z  uploaded modules/minimal-home/module.json
+2026-11-28T10:00:33.362Z  uploaded modules/neon-night/module.json
+2026-11-28T10:00:34.919Z  uploaded modules/paper-light/module.json
+2026-11-28T10:00:36.336Z  uploaded MODULES.md
+2026-11-28T10:00:37.948Z  uploaded README.md
+2026-11-28T10:00:39.610Z  uploaded CHANGELOG.md
+2026-11-28T10:00:41.051Z  uploaded docs/roadmap.json
+2026-11-28T10:00:41.051Z  FINISHED: SteamLite 26.12 is published

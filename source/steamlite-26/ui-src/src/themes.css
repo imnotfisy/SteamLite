@@ -42,3 +42,48 @@
 :root[data-theme='gta6'] .acts .go { background: linear-gradient(135deg, #EB9998, #A373D3); }
 :root[data-theme='gta6'] nav .pill { background: linear-gradient(135deg, rgba(235, 153, 152, 0.34), rgba(163, 115, 211, 0.3)); border-color: rgba(235, 153, 152, 0.5); }
 :root[data-theme='gta6'] .chip.on { background: linear-gradient(135deg, #EB9998, #A373D3); color: #2c0f2a; }
+
+/* ---------- Christmas: red and white, with a red and white logo. Available 1 Dec to 1 Jan (see util.js). Snow is drawn by Snow.svelte. ---------- */
+:root[data-theme='xmas'] {
+  --bg: #1d0a10; --bg-raise: #2b0f18;
+  --snowfield: linear-gradient(180deg, #1d0a10 0%, #4a0d1c 34%, #8f1328 66%, #d44a5c 90%, #f3c9ce 100%); --page: var(--snowfield);
+  --s1: rgba(255, 255, 255, 0.07); --s2: rgba(255, 255, 255, 0.12); --s3: rgba(255, 255, 255, 0.19);
+  --line: rgba(255, 255, 255, 0.16); --line2: rgba(255, 255, 255, 0.3);
+  --text: #fff8f8; --muted: #f0d3d7; --faint: #d6a9b0;
+  --glow: #ff4d5e; --accent: #ff6b78; --accent2: #ffffff; --accent-ink: #4a0610;
+  --slab: linear-gradient(180deg, rgba(150, 20, 40, 0.58), rgba(96, 12, 28, 0.6)); --face: linear-gradient(180deg, rgba(190, 40, 58, 0.62), rgba(140, 22, 40, 0.6)); --face-hi: linear-gradient(180deg, rgba(222, 62, 78, 0.7), rgba(168, 32, 50, 0.64)); --rail: rgba(54, 8, 20, 0.92);
+  --play: #ffffff; --play-ink: #7a0a1c;
+  --good: #8ee3b8; --bad: #ffd0d4; --warn: #ffe0a0;
+  --r-xl: 26px; --r-lg: 20px; --r: 14px; --r-sm: 11px;
+}
+:root[data-theme='xmas'] body::before { opacity: .5; animation: drift 30s ease-in-out infinite alternate; }
+:root[data-theme='xmas'] .glass { backdrop-filter: blur(20px) saturate(1.2); }
+:root[data-theme='xmas'] .btn.primary, :root[data-theme='xmas'] .btn.primary.play { color: #7a0a1c; background: linear-gradient(135deg, #ffffff, #ffd0d5 55%, #ff6b78); box-shadow: 0 10px 30px -10px rgba(255, 77, 94, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.7); }
+:root[data-theme='xmas'] .btn.primary:hover, :root[data-theme='xmas'] .btn.primary.play:hover { background: linear-gradient(135deg, #ffffff, #ffe0e3 55%, #ff8590); }
+:root[data-theme='xmas'] .acts .go { background: linear-gradient(135deg, #ffffff, #ff6b78); color: #7a0a1c; }
+:root[data-theme='xmas'] nav .pill { background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 77, 94, 0.38)); border-color: rgba(255, 255, 255, 0.5); }
+:root[data-theme='xmas'] .chip.on { background: linear-gradient(135deg, #ffffff, #ff6b78); color: #7a0a1c; }
+/* the logo, in red and white everywhere it is shown */
+:root[data-theme='xmas'] img[src='/icon.png'] { content: url('/icon-xmas.png'); }
+
+/* ---------- Discord: charcoal and blurple, tighter corners, Discord green for Play ---------- */
+:root[data-theme='discord'] {
+  --bg: #313338; --bg-raise: #2b2d31; --page: none;
+  --s1: rgba(255, 255, 255, 0.04); --s2: rgba(255, 255, 255, 0.07); --s3: rgba(255, 255, 255, 0.11);
+  --line: rgba(255, 255, 255, 0.07); --line2: rgba(255, 255, 255, 0.14);
+  --text: #f2f3f5; --muted: #b5bac1; --faint: #80848e;
+  --glow: #5865f2; --accent: #5865f2; --accent2: #7983f5; --accent-ink: #ffffff;
+  --slab: #2b2d31; --face: #383a40; --face-hi: #404249; --rail: #1e1f22;
+  --play: #23a55a; --play-ink: #ffffff;
+  --good: #23a55a; --bad: #f23f43; --warn: #f0b232;
+  --r-xl: 14px; --r-lg: 10px; --r: 8px; --r-sm: 6px;
+}
+:root[data-theme='discord'] body::before { opacity: .18; }
+:root[data-theme='discord'] .glass { backdrop-filter: blur(16px); }
+:root[data-theme='discord'] .btn.primary { color: #fff; background: #5865f2; box-shadow: none; }
+:root[data-theme='discord'] .btn.primary:hover { background: #4752c4; box-shadow: none; }
+:root[data-theme='discord'] .btn.primary.play { color: #fff; background: #23a55a; box-shadow: none; }
+:root[data-theme='discord'] .btn.primary.play:hover { background: #1a8a49; }
+:root[data-theme='discord'] .acts .go { background: #23a55a; color: #fff; }
+:root[data-theme='discord'] nav .pill { background: rgba(88, 101, 242, 0.28); border-color: rgba(88, 101, 242, 0.7); box-shadow: none; }
+:root[data-theme='discord'] .chip.on { background: #5865f2; color: #fff; box-shadow: none; }

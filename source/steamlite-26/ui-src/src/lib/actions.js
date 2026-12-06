@@ -65,7 +65,7 @@ export function installClickFx() {
   document.addEventListener('pointerdown', (e) => {
     if (e.button !== 0 || document.documentElement.dataset.motion === 'reduced') return;
     const t = e.target.closest && e.target.closest(FX); if (!t || t.disabled || t.hasAttribute('disabled')) return;
-    const nav = t.matches('nav .list button'), inner = nav ? t.querySelector('.ic') : t.matches('.gc') ? t.querySelector('.art') : t.matches('.tg') ? t.querySelector('i') : t;
+    const nav = t.matches('nav .list button'), inner = nav ? t.querySelector('.ic') : t.matches('.gc') ? t.querySelector('.art') : t.matches('.tg') ? null : t;        // a switch moves its own knob: a press animation on it would hold the knob in place until it ended
     if (t.getAttribute('aria-label') === 'Add to favorites') sparks(t);
     if (inner) inner.animate(nav ? ICON : PRESS, { duration: nav ? 550 : 480, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)' });
     if (t.matches('nav .list button, .gc, .me, .tg, .acts button')) return;                         // these have shapes a ripple would spill out of
@@ -90,10 +90,13 @@ export function smooth(node) {
     e.preventDefault();
     const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? node.clientHeight : 1;
     if (!raf) target = node.scrollTop;
+    if (node.__snap) { const t = node.__snap(e.deltaY * unit, target); if (t !== null && t !== undefined) { target = t; if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } } return; }       // a page that scrolls row by row
     target = Math.max(0, Math.min(node.scrollHeight - node.clientHeight, target + e.deltaY * unit));
     if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
   };
   const sync = () => { if (!raf) target = node.scrollTop; };
-  node.addEventListener('wheel', wheel, { passive: false }); node.addEventListener('scroll', sync, { passive: true });
-  return { destroy() { node.removeEventListener('wheel', wheel); node.removeEventListener('scroll', sync); cancelAnimationFrame(raf); } };
+  // a new page starts at the top: any scroll still gliding toward its old place is dropped, so it cannot carry over to the new page
+  const reset = () => { cancelAnimationFrame(raf); raf = 0; target = 0; node.scrollTop = 0; };
+  node.addEventListener('wheel', wheel, { passive: false }); node.addEventListener('scroll', sync, { passive: true }); node.addEventListener('sl-reset', reset);
+  return { destroy() { node.removeEventListener('wheel', wheel); node.removeEventListener('scroll', sync); node.removeEventListener('sl-reset', reset); cancelAnimationFrame(raf); } };
 }

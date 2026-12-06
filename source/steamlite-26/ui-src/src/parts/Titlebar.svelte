@@ -15,11 +15,12 @@
   const out = async () => { open = false; await signOutAll(); };
 </script>
 
-<div class="bar" data-tauri-drag-region>
+<div class="bar" class:chrome={showMe} data-tauri-drag-region>
   <div class="grow" data-tauri-drag-region></div>
   {#if showMe && me}
+    <button class="fb" class:open={S.friendsOpen} aria-label="Friends" aria-expanded={S.friendsOpen} title="Friends" onclick={() => { open = false; S.friendsOpen = !S.friendsOpen; }}><Icon name="users" size={17} /></button>
     <button class="me" class:open aria-label="Account menu" aria-expanded={open} onclick={toggle} title={me.name}>
-      {#if me.avatar}<img src={me.avatar} alt="" draggable="false" />{:else}<span>{initial(me.name)}</span>{/if}
+      {#if (S.look && S.look.avatarImage) || me.avatar}<img src={(S.look && S.look.avatarImage) || me.avatar} alt="" draggable="false" />{:else}<span>{initial(me.name)}</span>{/if}
       <i class="dot"></i>
     </button>
   {/if}
@@ -41,6 +42,7 @@
       </button>
     {/each}
     <div class="sep"></div>
+    <button class="it" role="menuitem" onclick={() => goto('account')}><Icon name="cog" size={18} />Account</button>
     <button class="it" role="menuitem" onclick={() => goto('profile')}><Icon name="user" size={18} />View profile</button>
     <button class="it" role="menuitem" onclick={() => { open = false; S.addAccount = true; }}><Icon name="plus" size={18} />Add another account</button>
     <button class="it bad" role="menuitem" onclick={out}><Icon name="logout" size={18} />Sign out</button>
@@ -49,10 +51,12 @@
 
 <style>
   .bar { position: fixed; top: 0; left: 0; right: 0; height: 40px; display: flex; align-items: flex-start; justify-content: flex-end; gap: 8px; z-index: 60; pointer-events: auto; }
+  .bar.chrome { height: 52px; }
   .grow { flex: 1; height: 100%; }
   .btns { display: flex; margin: 6px 10px 0 0; padding: 2px; gap: 2px; border-radius: 12px; background: var(--rail); border: 1px solid var(--line); }
   .btns button { width: 38px; height: 26px; border-radius: 9px; display: grid; place-items: center; color: var(--muted); transition: background .15s, color .15s; }
   .btns button:hover { background: var(--s3); color: var(--text); } .btns .x:hover { background: #e5384f; color: white; }
+  .fb { margin-top: 4px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: var(--muted); background: var(--rail); border: 1px solid var(--line); transition: background .15s, color .15s, border-color .15s; } .fb:hover, .fb.open { color: var(--text); border-color: var(--accent); background: var(--s3); }
   .me { position: relative; margin-top: 4px; width: 32px; height: 32px; border-radius: 50%; padding: 0; background: linear-gradient(135deg, var(--glow), var(--accent2)); border: 2px solid var(--line2); display: grid; place-items: center; overflow: visible; transition: transform .35s var(--spring), border-color .25s, box-shadow .35s; animation: pop .6s var(--spring) both; }
   .me:hover, .me.open { border-color: var(--accent); }
   .me img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; } .me span { font-weight: 800; font-size: 13px; color: var(--accent-ink); }

@@ -108,6 +108,14 @@ const isGame = (g) => store.get('pref.showAllApps', false) || (!NON_GAME_IDS.has
 const MOCK = process.env.SL_MOCK === '1';
 const MOCK_GAMES = [[730, 'Counter-Strike 2', 5400], [570, 'Dota 2', 2100], [1245620, 'ELDEN RING', 3900], [1091500, 'Cyberpunk 2077', 2600], [292030, 'The Witcher 3: Wild Hunt', 4800], [105600, 'Terraria', 1500], [413150, 'Stardew Valley', 3300], [1174180, 'Red Dead Redemption 2', 900], [322330, "Don't Starve Together", 600], [252490, 'Rust', 0], [367520, 'Hollow Knight', 1200], [1086940, "Baldur's Gate 3", 7200], [1145360, 'Hades', 1700], [892970, 'Valheim', 800], [3764200, 'Resident Evil Requiem', 300], [4164420, 'My Winter Car', 200], [4249110, 'Resident Evil 2 (1998)', 100], [527710, 'Crown Champion: Legends of the Arena', 50]]
   .map(([appid, name, playtime_forever], i) => ({ appid, name, playtime_forever, rtime_last_played: Math.floor(Date.now() / 1000) - (i * 3 + 1) * 86400 }));
+// (testing only) SL_MOCK_ALLGAMES=<file of [appid, name] pairs>: the made-up account owns every game on that list, to try the app with a huge library
+if (MOCK && process.env.SL_MOCK_ALLGAMES) {
+  try {
+    const all = JSON.parse(fs.readFileSync(process.env.SL_MOCK_ALLGAMES, 'utf8')), have = new Set(MOCK_GAMES.map((g) => g.appid)); let seed = 7;
+    const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+    for (const [appid, name] of all) { if (have.has(appid)) continue; const played = rnd() < 0.04; MOCK_GAMES.push({ appid, name, playtime_forever: played ? Math.floor(rnd() * 6000) : 0, rtime_last_played: played ? Math.floor(Date.now() / 1000 - rnd() * 3e7) : 0 }); }
+  } catch (e) { }
+}
 // the saved copy of the owned games, at once (null when there is none yet); used to show the library before Steam has answered
 function cachedJson(url) { try { return JSON.parse(fs.readFileSync(cacheFile(url), 'utf8')); } catch (e) { return null; } }
 async function ownedGames(opt = {}) {
@@ -120,7 +128,7 @@ async function ownedGames(opt = {}) {
 }
 async function profileInfo() {
   const c = current(); if (!signedIn()) return null;
-  if (MOCK) return { summary: { personaname: 'Test Player', avatarfull: '', profileurl: 'https://steamcommunity.com/' }, bans: null, level: 42 };
+  if (MOCK) return { summary: { personaname: 'Test Player', avatarfull: '', profileurl: 'https://steamcommunity.com/', timecreated: 1300000000, personastate: 1, loccountrycode: 'GB' }, bans: null, level: 42 };
   const [s, b, l] = await Promise.all([
     api('ISteamUser/GetPlayerSummaries/v2/', { key: c.apiKey, steamids: c.steamId }).catch(() => null),
     api('ISteamUser/GetPlayerBans/v1/', { key: c.apiKey, steamids: c.steamId }).catch(() => null),

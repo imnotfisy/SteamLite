@@ -40,3 +40,12 @@ nav :focus-visible { animation: none; }
 :root[data-lite='1'] { --shadow-lg: 0 6px 16px -6px rgba(0, 0, 0, 0.6); }
 :root[data-lite='1'] *, :root[data-lite='1'] *::before, :root[data-lite='1'] *::after { backdrop-filter: none !important; filter: none !important; }
 :root[data-lite='1'] body::before { display: none; }
+
+/* ---------- opening a game: the cover flies from its card to the game page ---------- */
+::view-transition-group(gcover) { animation-duration: .62s; animation-timing-function: cubic-bezier(.2, .85, .2, 1); z-index: 60; }
+::view-transition-image-pair(gcover) { border-radius: 18px; overflow: hidden; }
+::view-transition-old(gcover), ::view-transition-new(gcover) { width: 100%; height: 100%; object-fit: cover; }
+::view-transition-old(root) { animation: vt-out .28s ease both; } ::view-transition-new(root) { animation: vt-in .45s .08s ease both; }
+@keyframes vt-out { to { opacity: 0; } } @keyframes vt-in { from { opacity: 0; } }
+.view.calm .rise { animation: none; opacity: 1; filter: none; transform: none; }      /* going back: the page you return to is simply there (no fade-up, no refresh look); the cover flies in */
+.view.calm .c img, .view.calm .c img.in { transition: none !important; }      /* ...and the covers are not faded in again from blur */

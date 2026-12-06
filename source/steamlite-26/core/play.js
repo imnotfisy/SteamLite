@@ -57,6 +57,19 @@ async function tick(t) {
   else if (!alive && !t.started && Date.now() - t.launchedAt > 5 * 60 * 1000) finish(t);       // it never started
 }
 
+// an Epic game: through the Epic launcher when it is there (it signs the game in), otherwise the game's own file
+function launchEpic(g, cfg, exe, args) {
+  const epic = require('./epic');
+  if (!g.installed) return { ok: false, error: 'That game is not installed. Install it first.' };
+  try {
+    if (!cfg.exePath && g.epicVia === 'legendary') { if (!epic.launch(g)) throw new Error('The Epic add-on is missing.'); }
+    else if (!cfg.exePath && epic.launcherInstalled() && g.epicNs) epic.openUri(epic.appUri(g, 'launch'));
+    else if (exe) plat.runProgram(exe, args, !!cfg.admin);
+    else return { ok: false, error: 'The game file was not found. Pick it again in the game settings.' };
+  } catch (e) { return { ok: false, error: 'Could not start the game: ' + e.message }; }
+  begin(g.id, g.name, g, exe || g.exePath, {});
+  return { ok: true, steamStarting: false };
+}
 async function launch({ id, name }) {
   id = String(id);
   if (current) return { ok: false, error: 'Another game is already running.' };
@@ -64,6 +77,7 @@ async function launch({ id, name }) {
   if (!g) return { ok: false, error: 'That game is not in your library.' };
   const cfg = store.get('gameConfigs', {})[id] || {}, exe = cfg.exePath && fs.existsSync(cfg.exePath) ? cfg.exePath : (g.exePath && fs.existsSync(g.exePath) ? g.exePath : '');
   const args = parseArgs(cfg.args);
+  if (g.epic) return launchEpic(g, cfg, exe, args);
   if (g.nonSteam && !exe) return { ok: false, error: 'The game file was not found. Pick it again in the game settings.' };
   let steamDown = false;
   try {

@@ -5,7 +5,7 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const store = require('./store');
 
 module.exports = function makeIslandLink({ play, openMain, showUpdateInApp }) {
-  let update = null, callbackUrl = '', port = 0, lastOk = 0;
+  let update = null, downloadList = [], callbackUrl = '', port = 0, lastOk = 0;
   const enabled = () => store.get('pref.island', true);
   const art = (id) => (/^\d+$/.test(String(id)) ? 'https://cdn.cloudflare.steamstatic.com/steam/apps/' + id + '/header.jpg' : '');
 
@@ -32,14 +32,23 @@ module.exports = function makeIslandLink({ play, openMain, showUpdateInApp }) {
     return { id: 'steamlite.update', app: 'SteamLite', title: t, subtitle: 'SteamLite ' + update.version, progress: update.state === 'downloading' ? update.pct : update.state === 'ready' ? 100 : null, accent: '#3fd6ee', priority: update.state === 'downloading' ? 6 : 2, callback: callbackUrl,
       actions: [{ id: 'openUpdate', label: update.state === 'ready' ? 'Open the installer' : 'See what is new', style: 'primary' }] };
   }
+  // Steam downloads: the one that is going now (or the first in the queue), and how many more are waiting
+  function downloadActivity() {
+    const go = downloadList.find((d) => d.a === 'downloading' || d.a === 'updating' || d.a === 'installing') || downloadList[0]; if (!go) return null;
+    const pct = Math.round(go.p * 100), rate = go.speed > 0 ? ' - ' + (go.speed >= 1048576 ? (go.speed / 1048576).toFixed(1) + ' MB/s' : Math.round(go.speed / 1024) + ' KB/s') : '', more = downloadList.length - 1;
+    const verb = { downloading: 'Downloading', updating: 'Updating', installing: 'Installing', verifying: 'Verifying', paused: 'Paused', waiting: 'Waiting' }[go.a] || 'Downloading';
+    return { id: 'steamlite.downloads', app: 'SteamLite', title: verb + ' ' + go.name, subtitle: (go.total ? pct + '%' : '') + rate + (more > 0 ? ' - +' + more + ' more' : ''), icon: art(go.id), progress: go.total ? pct : null, accent: '#3fd6ee', priority: 4, callback: callbackUrl,
+      actions: [{ id: 'open', label: 'Open SteamLite' }] };
+  }
   // sends the current state (used when something changes, when the setting is switched on, and now and then in case Island started later)
   async function sync() {
-    if (!enabled()) { end('steamlite.game'); end('steamlite.update'); return; }
-    const g = gameActivity(), u = updateActivity();
+    if (!enabled()) { end('steamlite.game'); end('steamlite.update'); end('steamlite.downloads'); return; }
+    const g = gameActivity(), u = updateActivity(), d = downloadActivity();
     if (g) post('/v1/activity', g); else end('steamlite.game');
     if (u) post('/v1/activity', u); else end('steamlite.update');
+    if (d) post('/v1/activity', d); else end('steamlite.downloads');
   }
-  setInterval(() => { if (enabled() && (play.running() || update)) sync(); }, 15000).unref();
+  setInterval(() => { if (enabled() && (play.running() || update || downloadList.length)) sync(); }, 15000).unref();
 
   // Island calls back here when you press a button on its pill (only programs on this PC, and only with the header Island sends)
   const server = http.createServer((req, res) => {
@@ -67,6 +76,10 @@ module.exports = function makeIslandLink({ play, openMain, showUpdateInApp }) {
         }
       } else sync();
     },
-    setUpdate(u) { update = u; sync(); }
+    setUpdate(u) { update = u; sync(); },
+    setDownloads(l) { const had = downloadList.length; downloadList = l || []; if (downloadList.length || had) sync(); },
+    onDownloadDone(e) {
+      if (enabled()) post('/v1/activity', { id: 'steamlite.dldone', app: 'SteamLite', title: (e.kind === 'update' ? 'Updated ' : 'Installed ') + e.name, subtitle: 'Ready to play', icon: art(e.id), expand: true, ttl: 6000, accent: '#46e0a0', priority: 5 });
+    }
   };
 };

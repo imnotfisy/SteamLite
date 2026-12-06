@@ -1,0 +1,22 @@
+// One-off: Settings uses the new ThemePicker, the Discord theme is allowed, and the old theme cards' styles are dropped.
+const fs = require('fs');
+const base = __dirname + '/../';
+let s = fs.readFileSync(base + 'ui-src/src/views/Settings.svelte', 'utf8');
+const a = s.indexOf('  const themes = ['), b = s.indexOf('  const cur = $derived(');
+if (a < 0 || b < 0) throw new Error('themes array');
+s = s.slice(0, a) + s.slice(b);
+const m1 = s.indexOf('  <div class="themes rise"'), m2 = s.indexOf('  <div class="sech rise" style="--i:5">');
+if (m1 < 0 || m2 < 0) throw new Error('themes block');
+s = s.slice(0, m1) + '  <div class="rise" style="--i:4"><ThemePicker {cur} snow={cfg.snow !== false} onpick={(id) => set(\'theme\', id)} onsnow={(v) => set(\'snow\', v)} /></div>\n\n' + s.slice(m2);
+s = s.replace("document.documentElement.dataset.theme = t === 'purple' || t === 'gta6' || t === 'xmas' ? t : '';", "document.documentElement.dataset.theme = ['purple', 'gta6', 'xmas', 'discord'].includes(t) ? t : '';");
+s = s.replace("import { themeOpen, themeState, themeVisible } from '../lib/util.js';", "import { themeOpen } from '../lib/util.js';\n  import ThemePicker from '../parts/ThemePicker.svelte';");
+s = s.replace(", themeMenu = $state('')", '');
+s = s.split('\n').filter((l) => !/^  const awayMenu = /.test(l) && !/^<svelte:window onpointerdown=\{awayMenu\}/.test(l)).join('\n');
+const drop = [/^  \.themes \{/, /^  \.tw \{ position: relative; \}/, /^  \.dots \{/, /^  \.tmenu \{/, /^  \.theme\.hasmenu/, /^  \.theme \{/, /^  \.theme\.on \{/, /^  \.theme \.prev \{/, /^  \.theme b \{/, /^  \.theme\.locked \{/, /^  \.theme \.tick \{/, /^  @media \(max-width: 900px\) \{ \.themes \{/];
+s = s.split('\n').filter((l) => !drop.some((r) => r.test(l))).join('\n');
+fs.writeFileSync(base + 'ui-src/src/views/Settings.svelte', s);
+let st = fs.readFileSync(base + 'ui-src/src/lib/state.svelte.js', 'utf8');
+st = st.replace("['purple', 'gta6', 'xmas'].includes(s.theme)", "['purple', 'gta6', 'xmas', 'discord'].includes(s.theme)"); fs.writeFileSync(base + 'ui-src/src/lib/state.svelte.js', st);
+let m = fs.readFileSync(base + 'core/main.js', 'utf8');
+m = m.replace("['default', 'purple', 'gta6', 'xmas'].includes(v)", "['default', 'purple', 'gta6', 'xmas', 'discord'].includes(v)"); fs.writeFileSync(base + 'core/main.js', m);
+console.log('patched');

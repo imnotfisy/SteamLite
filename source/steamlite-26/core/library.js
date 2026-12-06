@@ -1,4 +1,5 @@
 'use strict';
+const types = require('./apptypes');
 // The library: the games the account owns, the ones installed on this PC, and the ones added by hand ("Non-Steam").
 const fs = require('fs'), path = require('path');
 const store = require('./store'), steam = require('./steam');
@@ -30,7 +31,9 @@ async function installed() {
         else if (flags & (2097152 | 4194304)) { activity = 'installing'; pct = n('BytesToStage') ? n('BytesStaged') / n('BytesToStage') : 0; }
         else if (flags & 512) { activity = 'paused'; pct = n('BytesToDownload') ? n('BytesDownloaded') / n('BytesToDownload') : 0; }
         else if ((flags & (256 | 1024)) || (!(flags & 4) && (flags & 2))) { activity = flags & 4 ? 'updating' : 'waiting'; pct = n('BytesToDownload') ? n('BytesDownloaded') / n('BytesToDownload') : 0; }
-        out[v('appid')] = { name: v('name'), installdir: v('installdir'), commonPath: path.join(dir, 'common'), size: Number(v('SizeOnDisk')) || 0, updating: (flags & 4) === 0, activity, pct: Math.max(0, Math.min(1, pct)) };
+        // the bytes Steam says it has done and has to do: the download while downloading, the unpacking while installing
+        const staging = activity === 'installing', done = staging ? n('BytesStaged') : n('BytesDownloaded'), total = staging ? n('BytesToStage') : n('BytesToDownload');
+        out[v('appid')] = { name: v('name'), installdir: v('installdir'), commonPath: path.join(dir, 'common'), size: Number(v('SizeOnDisk')) || 0, updating: (flags & 4) === 0, ready: (flags & 4) !== 0, started: (flags & 1024) !== 0, activity, pct: Math.max(0, Math.min(1, pct)), done, total };
       } catch (e) { }
     }
   }
@@ -45,8 +48,13 @@ async function get(opt = {}) {
   for (const g of owned || []) byId.set(String(g.appid), { id: String(g.appid), name: g.name, steamMinutes: g.playtime_forever || 0, lastPlayed: (g.rtime_last_played || 0) * 1000, owned: true });
   for (const [id, l] of Object.entries(local)) { const g = byId.get(id) || { id, name: l.name, steamMinutes: 0, lastPlayed: 0, owned: false }; Object.assign(g, { installed: true, installdir: l.installdir, commonPath: l.commonPath, size: l.size, activity: l.activity, pct: l.pct }); byId.set(id, g); }
   if (process.env.SL_MOCK === '1') for (const id of ['730', '1245620', '292030', '413150', '367520', '1086940']) { const g = byId.get(id); if (g) Object.assign(g, { installed: true, installdir: 'x', commonPath: 'x', size: 30e9 }); }
-  const games = [...byId.values()];
+  let games = [...byId.values()];
+  if (store.get('pref.smartLibrary', false)) {                // Smart library: only games (apps like Wallpaper Engine are left out once Steam's store has said what they are)
+    types.request(games.map((g) => g.id));
+    games = games.filter((g) => !types.isApp(g.id));
+  }
   for (const n of store.get('nonSteamGames', [])) games.push({ id: String(n.appid), name: n.name, nonSteam: true, installed: true, cover: n.cover || '', exePath: n.exePath, steamMinutes: 0, lastPlayed: 0 });
+  try { for (const e of require('./epic').games()) games.push(e); } catch (e) { }
   for (const g of games) { const t = tel[g.id]; g.seconds = t ? t.playtime || 0 : 0; g.launches = t ? t.launches || 0 : 0; if (t && t.lastPlayed) g.lastPlayed = Math.max(g.lastPlayed, t.lastPlayed); }
   games.sort((a, b) => a.name.localeCompare(b.name));
   return { games, cached: !!opt.cached, none: !!opt.cached && owned === null && !games.length, offline: !opt.cached && owned === null, favorites: store.get('favorites', []), hidden: store.get('hiddenGames', []), collections: store.get('collections', {}) };
