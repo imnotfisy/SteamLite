@@ -1,3 +1,13 @@
+# SteamLite 26.12.4
+
+A cleaner game page, the Discord icon, and a Back button that stays with you.
+
+- **A refined game page.** The game page has a plainer, more modern look. The banner fades smoothly into the page, the cover has a simpler edge, and the game's status (Installed, Epic Games and so on) sits above the title. Time played, last played and size are one line of text, and the tabs are now underlined text with the same sliding marker. The animations are all still there.
+- **Overview, simplified.** Time played, tracked time, launches and achievements are one clean row of figures instead of four icon cards, and Notes sits under it.
+- **Flatter lists.** Achievements, News, Collections and Options use thin dividers and solid colours instead of boxed cards and gradients.
+- **The Back button follows you.** On a game page, Back stays in the corner while you scroll, so you never have to scroll up to leave.
+- **The Discord icon.** The Discord section in Settings now shows the Discord logo.
+
 # SteamLite 26.12.3
 
 Epic Games in SteamLite: see your Epic library, and install and play Epic games from here.
