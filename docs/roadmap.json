@@ -1,5 +1,5 @@
 {
-  "updated": "December 5, 2026",
+  "updated": "December 6, 2026",
   "items": [
     {
       "id": "26.11.6",
@@ -76,6 +76,20 @@
         "Choose which games go in a collection, with collections next to the library tabs",
         "App size: Small, Standard, Large and Larger",
         "A new Friends panel with tabs and what each friend is playing"
+      ]
+    },
+    {
+      "id": "26.12.3",
+      "date": "2026-12-06",
+      "title": "SteamLite 26.12.3",
+      "status": "shipped",
+      "progress": 100,
+      "text": "Epic Games in SteamLite: see your Epic library, and install and play Epic games from here.",
+      "features": [
+        "Epic games you already have show up on an Epic Games tab",
+        "Connect your Epic account in Settings, Connections to see everything you own",
+        "Install Epic games from SteamLite, with progress on the Downloads page",
+        "Launch Epic games, and uninstall the ones SteamLite installed"
       ]
     },
     {
