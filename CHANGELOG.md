@@ -1,3 +1,15 @@
+# SteamLite 26.12.3
+
+Epic Games in SteamLite: see your Epic library, and install and play Epic games from here.
+
+- **Epic Games library.** Games the Epic Games launcher has already installed now show up in your library on their own Epic Games tab. Nothing to sign in to for that.
+- **Connect your Epic account.** A popup offers to set up the Epic library the first time, and you can close it and come back to it later in Settings, under the new Connections section. SteamLite downloads a small helper (Legendary, an open source Epic client) once, you sign in on Epic's own page, and every game you own appears in the library. The helper keeps its own sign-in, separate from any copy you already have. You can turn Epic off or remove the helper at any time.
+- **Install Epic games from SteamLite.** Press Install on an Epic game, pick a folder (it remembers your choice, and Settings, Connections lets you change it), and the download shows on the Downloads page with progress, speed and time left, a Cancel button, and a notification when it is done.
+- **Play and uninstall.** Epic games launch from SteamLite, and a game that SteamLite installed has an Uninstall button on its page. Games installed by the Epic launcher are launched through it and left for it to uninstall.
+- **Downloads page.** Epic installs are tagged Epic Games and sit in the same list and history as Steam downloads.
+
+Epic support is new, so tell us about anything that does not work.
+
 # SteamLite 26.12.2
 
 Collections you can fill, four app sizes, a new Friends panel, and a fix for a slowdown.
