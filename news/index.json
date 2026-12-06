@@ -1,6 +1,15 @@
 {
- "updated": "2026-12-05T21:24:25Z",
+ "updated": "2026-12-06T15:11:32Z",
  "posts": [
+  {
+   "id": "2026-12-06-steamlite-26-12-3-is-out-epic-games-library-installs-and-lau",
+   "file": "2026-12-06-steamlite-26-12-3-is-out-epic-games-library-installs-and-lau.md",
+   "title": "SteamLite 26.12.3 is out - Epic Games library, installs and launching",
+   "date": "2026-12-06T15:07:15Z",
+   "tag": "Release",
+   "release": "v26.12.3",
+   "summary": "SteamLite 26.12.3 is out. It adds Epic Games: see your Epic library in SteamLite, and install and play Epic games from here."
+  },
   {
    "id": "2026-12-05-steamlite-26-12-2-is-out-a-faster-library-collections-you-ca",
    "file": "2026-12-05-steamlite-26-12-2-is-out-a-faster-library-collections-you-ca.md",
