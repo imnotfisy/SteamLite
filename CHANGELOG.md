@@ -1,3 +1,10 @@
+# SteamLite 26.12.5
+
+A floating Playing pill, and Christmas snow that settles.
+
+- **A floating Playing pill.** While a game is starting or running, a small pill floats at the bottom of the window with a green dot, Playing (or Starting) and the game's name, over a soft blur of the game's art. Press it to open the game's page. It replaces the card that sat at the bottom of the sidebar, so the sidebar stays clean.
+- **Snow that settles.** In the Christmas theme, snow that falls now lands along the bottom edge of the window and builds a soft, uneven drift. The drift is only a few pixels high, so it never covers buttons or the pill, and it starts fresh each time SteamLite starts.
+
 # SteamLite 26.12.4
 
 A cleaner game page, the Discord icon, and a Back button that stays with you.
