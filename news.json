@@ -11,6 +11,12 @@
   },
   "news": [
     {
+      "title": "SteamLite 26.12.5 is out - a floating Playing pill and settling snow",
+      "date": "December 7, 2026",
+      "content": "SteamLite 26.12.5 is out. It gives the game that is running a floating pill, and makes the Christmas snow settle. A floating Playing pill When a game is starting or running, a small pill floats at the bottom of the window. It shows a green dot, Playing (or Starting) and the name of the game, over a soft blur of the game's art, and pressing it opens the game's page. It used to be a card at the bottom of the sidebar; now it sits over the page and the sidebar stays clean. Snow that settles In the Christmas theme the snow no longer just falls away. It lands along the bottom of the window and builds a soft, uneven drift. The drift stays a few pixels high, so it never covers anything you click, and it starts fresh each time SteamLite starts. The full list is in the changelog.",
+      "release": "v26.12.5"
+    },
+    {
       "title": "SteamLite 26.12.4 is out - a refined game page",
       "date": "December 6, 2026",
       "content": "SteamLite 26.12.4 is out. It gives the game page a cleaner, more modern look, and adds a couple of small changes. A refined game page The game page is plainer and sharper. The banner fades into the page instead of stopping at an edge, the cover has a simpler frame, and the status of the game sits above its title. Your hours, last played date and size are one line of text, and the tabs are underlined text with the same sliding marker as before. Every animation is still there. The Overview tab shows time played, tracked time, launches and achievements as a single row of figures, with your notes underneath. Achievements, News, Collections and Options use thin dividers instead of boxed cards. Smaller changes - The Back button now stays in the corner while you scroll a game page. - The Discord section in Settings has the Discord logo. The full list is in the changelog.",
